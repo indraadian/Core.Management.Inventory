@@ -1,6 +1,6 @@
 ﻿using Domain.Abstractions;
+using Domain.ErrorTypes;
 using Domain.ValueObjects;
-using Domain.ValueTypes;
 
 namespace Domain.DomainErrors;
 
@@ -14,8 +14,8 @@ public class PriceError : DomainError
     }
 
     public static PriceError NegativeAmount() =>
-        new(nameof(Price.Amount), PriceErrorMessage.NegativeAmount);
+        new(nameof(Price.Amount), PriceErrorType.NegativeAmount);
 
     public static PriceError InvalidCurrency() =>
-        new(nameof(Price.Currency), PriceErrorMessage.InvalidCurrency);
+        new(nameof(Price.Currency), PriceErrorType.InvalidCurrency);
 }

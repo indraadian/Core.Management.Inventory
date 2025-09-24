@@ -7,5 +7,7 @@ public interface IUnitOfWork
     IItemRepository Items { get; }
     IInventoryRepository Inventories { get; }
     IWarehouseRepository Warehouses { get; }
+    ITenantRepository Tenants { get; }
     Task SaveChangesAsync(CancellationToken cancellationToken = default);
+    Task SystemSaveChangesAsync(CancellationToken cancellationToken = default);
 }

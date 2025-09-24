@@ -1,0 +1,94 @@
+﻿@page "/register"
+@inject NavigationManager Navigation
+@layout Layout.AuthLayout
+
+<form class="form-horizontal form-material" id="loginform" action="index.html">
+    <a href="javascript:void(0)" class="text-center db"><img src="../assets/images/logo-icon.png" alt="Home" /><br /><img src="../assets/images/logo-text.png" alt="Home" /></a>
+    <h3 class="box-title m-t-40 m-b-0">Register Now</h3><small>Create your account and enjoy</small>
+    <div class="form-group m-t-20">
+        <div class="col-xs-12">
+            <input class="form-control" type="text" required="" placeholder="Name">
+        </div>
+    </div>
+    <div class="form-group ">
+        <div class="col-xs-12">
+            <input class="form-control" type="text" required="" placeholder="Email">
+        </div>
+    </div>
+    <div class="form-group ">
+        <div class="col-xs-12">
+            <input class="form-control" type="password" required="" placeholder="Password">
+        </div>
+    </div>
+    <div class="form-group">
+        <div class="col-xs-12">
+            <input class="form-control" type="password" required="" placeholder="Confirm Password">
+        </div>
+    </div>
+    <div class="form-group">
+        <div class="col-md-12">
+            <div class="checkbox checkbox-primary p-t-0">
+                <input id="checkbox-signup" type="checkbox">
+                <label for="checkbox-signup"> I agree to all <a href="#">Terms</a></label>
+            </div>
+        </div>
+    </div>
+    <div class="form-group text-center m-t-20">
+        <div class="col-xs-12">
+            <button class="btn btn-info btn-lg btn-block text-uppercase waves-effect waves-light" type="submit">Sign Up</button>
+        </div>
+    </div>
+    <div class="form-group m-b-0">
+        <div class="col-sm-12 text-center">
+            <p>Already have an account? <a href="login2.html" class="text-info m-l-5"><b>Sign In</b></a></p>
+        </div>
+    </div>
+</form>
+
+@code {
+    private string regUsername = string.Empty;
+    private string regTenantId = string.Empty;
+    private string regPassword = string.Empty;
+    private string errorMessage = string.Empty;
+
+    // Dummy data to simulate backend users
+    private Dictionary<string, (string Password, string TenantId)> dummyUsers = new Dictionary<string, (string, string)>();
+
+    protected override void OnInitialized()
+    {
+        LoadDummyUsers();
+    }
+
+    private void LoadDummyUsers()
+    {
+        // Simulasikan pengguna yang sudah terdaftar
+        dummyUsers.Add("user1", ("pass1", "tenant_a"));
+        dummyUsers.Add("user2", ("pass2", "tenant_b"));
+    }
+
+    private void HandleRegister()
+    {
+        errorMessage = string.Empty;
+
+        // Simulasi validasi registrasi
+        if (string.IsNullOrEmpty(regUsername) || string.IsNullOrEmpty(regPassword) || string.IsNullOrEmpty(regTenantId))
+        {
+            errorMessage = "Semua bidang harus diisi.";
+            return;
+        }
+
+        if (dummyUsers.ContainsKey(regUsername))
+        {
+            errorMessage = "Nama pengguna sudah terdaftar.";
+        }
+        else
+        {
+            // Tambahkan pengguna baru ke data dummy
+            dummyUsers.Add(regUsername, (regPassword, regTenantId));
+            Console.WriteLine($"Pengguna baru terdaftar: {regUsername} dengan tenant ID: {regTenantId}");
+
+            // Arahkan ke halaman login setelah berhasil mendaftar
+            Navigation.NavigateTo("/login");
+        }
+    }
+}
